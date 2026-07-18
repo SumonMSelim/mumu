@@ -1,0 +1,11 @@
+build/
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/.terraform.lock.hcl
+terraform/*.tfvars
+.env
+*.zip
+.claude/settings.local.json
+terraform/tfplan
+AGENTS.md
+ARTICLE.md
