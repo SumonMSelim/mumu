@@ -55,3 +55,11 @@ func (c *Client) SetWebhook(ctx context.Context, webhookURL, secretToken string)
 	}
 	return nil
 }
+
+// DeleteWebhook removes the bot's webhook registration.
+func (c *Client) DeleteWebhook(ctx context.Context) error {
+	if err := c.postForm(ctx, "deleteWebhook", url.Values{}); err != nil {
+		return fmt.Errorf("telegram deleteWebhook: %w", err)
+	}
+	return nil
+}

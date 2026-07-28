@@ -58,6 +58,7 @@ func main() {
 	telegramSecretID := flag.String("telegram-secret-id", "personal-agent/telegram", "Secrets Manager secret for Telegram")
 	skipGoogle := flag.Bool("skip-google", false, "skip the Google OAuth step")
 	skipTelegram := flag.Bool("skip-telegram", false, "skip the Telegram step")
+	deleteWebhook := flag.Bool("delete-webhook", false, "delete the bot's Telegram webhook registration and exit")
 	flag.Parse()
 
 	if err := loadDotEnv(*envFile); err != nil {
@@ -75,6 +76,18 @@ func main() {
 	tChat := fallback(*chatID, "TELEGRAM_CHAT_ID")
 
 	ctx := context.Background()
+
+	if *deleteWebhook {
+		if tToken == "" {
+			log.Fatal("delete-webhook: TELEGRAM_BOT_TOKEN not set")
+		}
+		if err := telegram.New(tToken, tChat).DeleteWebhook(ctx); err != nil {
+			log.Fatalf("telegram: %v", err)
+		}
+		fmt.Println("Telegram webhook deleted.")
+		return
+	}
+
 	awsCfg, err := awsconfig.LoadDefaultConfig(ctx)
 	if err != nil {
 		log.Fatalf("aws config: %v", err)
